@@ -21,5 +21,6 @@ The downloaded GML cadastral layers (CadastralParcel and CadastralZoning) enable
 
 - Languages: English, Italian
 - QGIS Version: QGIS v3.* or higher
+- Plugin page and installation guide (Italian): https://geoinnova.it/plugin-italy-inspire-catastral-downloader-iidc/
 - GitHub Repository: https://github.com/geoinnova/italy_inspire_cadastre_downloader
 - Bugs & Improvements: https://github.com/geoinnova/italy_inspire_cadastre_downloader

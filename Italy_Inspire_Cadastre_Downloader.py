@@ -23,8 +23,11 @@
 """
 from qgis.PyQt.QtCore import QSettings, QTranslator, QCoreApplication
 from qgis.PyQt.QtGui import QIcon
-from qgis.PyQt.QtWidgets import QAction
-from qgis.utils import iface
+try:
+    # Qt6 / QGIS 4: QAction lives in QtGui
+    from qgis.PyQt.QtGui import QAction
+except ImportError:
+    from qgis.PyQt.QtWidgets import QAction
 
 # Initialize Qt resources from file resources.py
 # from .resources import *
@@ -49,7 +52,7 @@ class ItalyInspireCadastreDownloader:
         # initialize plugin directory
         self.plugin_dir = os.path.dirname(__file__)
         # initialize locale
-        locale = QSettings().value('locale/userLocale')[0:2]
+        locale = (QSettings().value('locale/userLocale') or 'en')[0:2]
         locale_path = os.path.join(
             self.plugin_dir,
             'i18n',
@@ -63,7 +66,8 @@ class ItalyInspireCadastreDownloader:
         # Declare instance attributes
         self.actions = []
         self.menu = self.tr(u'&Italy Inspire Cadastre Downloader')
-        self.toolbar = self.iface.addToolBar(u'Italy_Inspire_Cadastre_Downloader')
+        self.toolbar = self.iface.addToolBar(
+            u'Italy_Inspire_Cadastre_Downloader')
         self.toolbar.setObjectName(u'Italy_Inspire_Cadastre_Downloader')
 
         # Check if plugin was started the first time in current QGIS session
@@ -84,20 +88,20 @@ class ItalyInspireCadastreDownloader:
         :rtype: QString
         """
         # noinspection PyTypeChecker,PyArgumentList,PyCallByClass
-        return QCoreApplication.translate('ItalyInspireCadastreDownloader', message)
-
+        return QCoreApplication.translate(
+            'ItalyInspireCadastreDownloader', message)
 
     def add_action(
-        self,
-        icon_path,
-        text,
-        callback,
-        enabled_flag=True,
-        add_to_menu=True,
-        add_to_toolbar=True,
-        status_tip=None,
-        whats_this=None,
-        parent=None):
+            self,
+            icon_path,
+            text,
+            callback,
+            enabled_flag=True,
+            add_to_menu=True,
+            add_to_toolbar=True,
+            status_tip=None,
+            whats_this=None,
+            parent=None):
         """Add a toolbar icon to the toolbar.
 
         :param icon_path: Path to the icon for this action. Can be a resource
@@ -150,7 +154,7 @@ class ItalyInspireCadastreDownloader:
 
         if add_to_toolbar:
             # Adds plugin icon to Plugins toolbar
-            self.toolbar.addAction(action) # Self Bar
+            self.toolbar.addAction(action)  # Self Bar
             # self.iface.addToolBarIcon(action) #Main ToolBar
 
         if add_to_menu:
@@ -165,7 +169,7 @@ class ItalyInspireCadastreDownloader:
     def initGui(self):
         """Create the menu entries and toolbar icons inside the QGIS GUI."""
 
-        icon_path = os.path.join(self.plugin_dir,'icons','icon.png')
+        icon_path = os.path.join(self.plugin_dir, 'icons', 'icon.png')
         self.add_action(
             icon_path,
             text=self.tr(u'Italy Inspire Cadastre Downloader'),
@@ -174,7 +178,6 @@ class ItalyInspireCadastreDownloader:
 
         # will be set False in run()
         self.first_start = True
-
 
     def unload(self):
         """Removes the plugin menu item and icon from QGIS GUI."""
@@ -186,12 +189,12 @@ class ItalyInspireCadastreDownloader:
         # remove the toolbar
         del self.toolbar
 
-
     def run(self):
         """Run method that performs all the real work"""
 
         # Create the dialog with elements (after translation) and keep reference
-        # Only create GUI ONCE in callback, so that it will only load when the plugin is started
+        # Only create GUI ONCE in callback, so that it will only load when the
+        # plugin is started
         if self.dlg is None:
             self.dlg = ItalyInspireCadastreDownloaderDialog()
 
