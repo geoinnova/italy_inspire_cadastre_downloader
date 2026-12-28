@@ -192,8 +192,7 @@ class ItalyInspireCadastreDownloaderDialog(QtWidgets.QDialog, FORM_CLASS):
         else:
             msg = self.tr("An error occurred while request data. Code error: ")
             self.msgBar.pushMessage(
-                f'{msg} {
-                    response.status_code}',
+                f'{msg} {response.status_code}',
                 level=Qgis.MessageLevel.Warning,
                 duration=3)
             return None

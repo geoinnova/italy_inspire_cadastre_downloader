@@ -9,7 +9,7 @@ qgisMinimumVersion=3.22
 qgisMaximumVersion=4.99
 description=QGIS plugin for downloading cadastral data of cadastrals parcels and cadastral zoning in Italy.
 description[it]=Plugin QGIS per il download dei dati catastali delle particelle catastali e della zonizzazione in Italia.
-version=0.4.0
+version=0.4.1
 author=Geoinnova SL
 email=corsigis@geoinnova.org
 
@@ -24,7 +24,7 @@ tracker=https://github.com/geoinnova/italy_inspire_cadastre_downloader
 repository=https://github.com/geoinnova/italy_inspire_cadastre_downloader
 
 changelog=
-    - 27.12.2026 V0.4.0:
+    - 28.12.2026 V0.4.1:
         - QGIS 4 / Qt6 support (scoped Qt and Qgis enums, QAction import for Qt6)
         - Security: timeout on every request, safe extraction of downloaded archives (zip slip),
           municipality names sanitised before using them as file names and encoded in URLs
